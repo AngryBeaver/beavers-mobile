@@ -4,7 +4,7 @@
 ![Latest Release Download Count](https://img.shields.io/github/downloads/AngryBeaver/beavers-mobile/total?color=bright-green)
 ![Lint & Test](https://github.com/AngryBeaver/beavers-mobile/actions/workflows/lint.yml/badge.svg)
 
-The **dnd5e character sheet in a mobile edition**: one column, as wide as a phone.
+The **dnd5e character sheet and NPC sheet in a mobile edition**: one column, as wide as a phone.
 
 dnd5e's character sheet needs a window of at least 800px. A phone has 360 to 430. This module adds a second
 character sheet that is dnd5e's own sheet (same data, same buttons, same rolls) laid out for that width:
@@ -18,15 +18,27 @@ character sheet that is dnd5e's own sheet (same data, same buttons, same rolls) 
 
   <img width="409" height="668" alt="image" src="https://github.com/user-attachments/assets/73146502-ae19-4f5c-b828-35615578f01c" />
 
+**NPCs** get the same: dnd5e's NPC sheet needs 700px, the mobile NPC sheet is one column too:
+
+- **The header scrolls with the rest**: the portrait beside the name, size, type and alignment, proficiency and CR,
+  armor class and hit points below them; the six ability scores in one row; legendary actions and resistances, the
+  lair.
+- **The sidebar** (speed, skills, senses, immunities, languages, habitat, treasure) on the features tab, above the
+  features; the other tabs use the whole width.
+- **Tabs along the bottom**, as on the character sheet.
+
+  <img src="pictures/npc-sheet.png" width="300">
+
 
 ## How it works
 
-- **On a phone** (a screen up to 600px wide) every character opens in the mobile sheet, and the character assigned
-  to your user opens right after login. Nothing is changed on the actor: the same character opens in its normal
+- **On a phone** (a screen up to 600px wide) every character and NPC opens in its mobile sheet, and the character
+  assigned to your user opens right after login. Nothing is changed on the actor: the same actor opens in its normal
   sheet on a desktop at the same time.
-- **Per device** you can change that in *Game Settings -> Module Settings -> Character sheet on this device*:
+- **Per device** you can change that in *Game Settings -> Module Settings -> Mobile sheets on this device*:
   on phones only (default), always, or never.
-- **Per character** the sheet is also in Foundry's sheet configuration as *Mobile Character Sheet*, for any device.
+- **Per actor** the sheets are also in Foundry's sheet configuration as *Mobile Character Sheet* and *Mobile NPC
+  Sheet*, for any device.
 
 The size of the mobile sheet is never stored, so it does not change the size your desktop sheet opens in.
 
@@ -34,9 +46,9 @@ The size of the mobile sheet is never stored, so it does not change the size you
 
 - Foundry v13 and v14.
 - dnd5e 5.x and 6.x, checked against 5.3.3 and 6.0.5. Both versions build the character sheet from the same parts
-  and class names, the module relies on nothing else.
+  and class names, the module relies on nothing else. The NPC sheet is checked against 6.1.2.
 
-Only the character sheet has a mobile edition. NPC, vehicle, group and item sheets stay as dnd5e makes them.
+The character and the NPC sheet have a mobile edition. Vehicle, group and item sheets stay as dnd5e makes them.
 
 Version 3 is a new module: the virtual gamepad, targeting without canvas, hiding the canvas and blocking item
 drags of version 2 are gone. For in-person play with the map on a table screen see
@@ -53,5 +65,5 @@ pnpm devwatch      # builds into devDir from package.json
 pnpm release       # zip in package/
 ```
 
-The layout is `css/mobile-sheet.css` alone. `src/sheet.ts` is dnd5e's sheet with one more class and the ability
-scores moved into the scrolling column.
+The layout is `css/mobile-sheet.css` alone. `src/sheet.ts` is dnd5e's sheets with one more class; the character
+sheet's ability scores and the NPC sheet's header are moved into the scrolling column.

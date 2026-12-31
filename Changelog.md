@@ -1,3 +1,12 @@
+# 3.1.0
+- The dnd5e **NPC sheet in a mobile edition**: one column as wide as a phone, full screen on phones, tabs along the
+  bottom. The header scrolls with the rest: the portrait beside name, CR, armor class and hit points, the six ability
+  scores in one row, legendary actions and resistances. The sidebar (speed, skills, senses, traits) on the features
+  tab.
+- On a phone NPCs open in it as characters open in the mobile character sheet; also in Foundry's sheet configuration
+  as *Mobile NPC Sheet*, for any device.
+- The setting is now *Mobile sheets on this device* (characters and NPCs).
+  <img src="pictures/npc-sheet.png" width="300">
 # 3.0.0
 - Rework of everything what this module once was.
 - The dnd5e character sheet in a mobile edition: one column as wide as a phone, full screen on phones, tabs along the bottom.

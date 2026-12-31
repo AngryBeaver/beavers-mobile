@@ -1,4 +1,4 @@
-/* dnd5e's character sheet in one column, for a window as wide as a phone (360px and up).
+/* dnd5e's character sheet and NPC sheet in one column, for a window as wide as a phone (360px and up).
  * Written against dnd5e.css of dnd5e 6.0.5 and 5.3.3. Every rule starts with dnd5e's own
  * ".dnd5e2.sheet.actor.character" plus ".beavers-mobile", so it wins over the rule it replaces whatever the
  * order the stylesheets load in.
@@ -10,7 +10,8 @@
 
 /* dnd5e: min-width 800px, min-height 700px (600px for limited sheets) */
 .dnd5e2.sheet.actor.character.beavers-mobile:not(.minimized, .minimizing, .maximizing),
-.dnd5e2.sheet.actor.character.beavers-mobile.limited:not(.minimized, .minimizing, .maximizing) {
+.dnd5e2.sheet.actor.character.beavers-mobile.limited:not(.minimized, .minimizing, .maximizing),
+.dnd5e2.sheet.actor.npc.beavers-mobile:not(.minimized, .minimizing, .maximizing) {
   min-width: 0;
   min-height: 0;
 }
@@ -18,7 +19,8 @@
 /* A phone: the sheet is the screen. Foundry positions a window with inline styles, hence !important.
  * 600px is PHONE_MAX_WIDTH in src/core/mode.ts. */
 @media (max-width: 600px) {
-  .dnd5e2.sheet.actor.character.beavers-mobile {
+  .dnd5e2.sheet.actor.character.beavers-mobile,
+  .dnd5e2.sheet.actor.npc.beavers-mobile {
     position: fixed;
     inset: 0 !important;
     width: 100vw !important;
@@ -29,7 +31,9 @@
     border-radius: 0;
   }
   .dnd5e2.sheet.actor.character.beavers-mobile::after,
-  .dnd5e2.sheet.actor.character.beavers-mobile .window-content {
+  .dnd5e2.sheet.actor.character.beavers-mobile .window-content,
+  .dnd5e2.sheet.actor.npc.beavers-mobile::after,
+  .dnd5e2.sheet.actor.npc.beavers-mobile .window-content {
     border-radius: 0;
   }
 }
@@ -259,7 +263,9 @@
 
 /* dnd5e: a vertical strip outside of the window's right edge. Here a bar along the bottom, under the thumb. */
 .dnd5e2.sheet.actor.character.beavers-mobile nav.tabs,
-.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs.tabs-right {
+.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs.tabs-right,
+.dnd5e2.sheet.actor.npc.beavers-mobile nav.tabs,
+.dnd5e2.sheet.actor.npc.beavers-mobile nav.tabs.tabs-right {
   position: static;
   flex: none;
   flex-direction: row;
@@ -269,17 +275,205 @@
   border-top: 1px solid var(--dnd5e-color-gold);
   border-radius: 0;
 }
-.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs > .item {
+.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs > .item,
+.dnd5e2.sheet.actor.npc.beavers-mobile nav.tabs > .item {
   flex: 1 1 0;
   height: 36px;
   margin: 5px 2px;
 }
 /* Not inert like the other tabs' icons: it would take the tap from its tab */
-.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs dnd5e-icon {
+.dnd5e2.sheet.actor.character.beavers-mobile nav.tabs dnd5e-icon,
+.dnd5e2.sheet.actor.npc.beavers-mobile nav.tabs dnd5e-icon {
   pointer-events: none;
 }
 
 /* The "+" of inventory, features, spells and effects: above the tab bar */
-.dnd5e2.sheet.actor.character.beavers-mobile .create-child {
+.dnd5e2.sheet.actor.character.beavers-mobile .create-child,
+.dnd5e2.sheet.actor.npc.beavers-mobile .create-child {
   inset: auto 12px 58px auto;
+}
+
+/* ================================== */
+/*  NPC sheet                         */
+/* ================================== */
+/* Written against dnd5e.css of dnd5e 6.1.2. Every rule starts with dnd5e's ".dnd5e2.sheet.actor.npc" plus
+ * ".beavers-mobile". src/sheet.ts moved the header into .sheet-body: it scrolls with the rest, the tabs stay. */
+
+/* A column: the body (header included) scrolls, the tabs stay at the bottom. dnd5e pulls the content 26px up under
+ * the window's title bar. */
+.dnd5e2.sheet.actor.npc.beavers-mobile .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 0;
+  margin-top: 0;
+}
+
+/* ---------------------------------- */
+/*  NPC: header                       */
+/* ---------------------------------- */
+
+/* dnd5e: the portrait column (180px) beside name, CR, ability scores and legendary actions, all in one row. Here
+ *   portrait | name, size, type, alignment; rests, proficiency, CR
+ *   portrait | AC and hit points
+ *   ability scores, six in a row
+ *   legendary actions and resistances, lair
+ * .left and .stats give their parts to this grid. */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header {
+  flex: none;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-areas:
+    "portrait top"
+    "portrait vitals"
+    "scores scores"
+    "bottom bottom";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 8px;
+  /* the window's own controls lie over its top */
+  padding: 34px 10px 8px;
+  border-radius: 0;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header > .left,
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header > .stats {
+  display: contents;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .portrait {
+  grid-area: portrait;
+  align-self: start;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .portrait > img,
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .portrait > video {
+  width: 104px;
+  height: 104px;
+  border-width: 4px;
+}
+/* the toggle portrait / token (editing): on the portrait's lower edge */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header > .left > .slide-toggle {
+  grid-area: portrait;
+  align-self: end;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+/* name, labels; below them rests, proficiency and the CR in a row */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .top {
+  grid-area: top;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .top > .left {
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .document-name {
+  font-size: var(--font-size-22, 22px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header input.document-name {
+  width: 100%;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .labels {
+  flex-wrap: wrap;
+  column-gap: 4px;
+  row-gap: 0;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .top > .right {
+  align-items: center;
+  justify-content: space-between;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .top > .right > .left {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .proficiency {
+  text-align: left;
+}
+
+/* AC and hit points: dnd5e lifts them 40px into the portrait column and scales them up */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .vitals {
+  grid-area: vitals;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  align-items: center;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .vitals .right {
+  min-width: 0;
+  padding-top: 0;
+}
+
+/* six ability scores share the width */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .ability-scores {
+  grid-area: scores;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 8px 0;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .ability-scores .ability-score {
+  min-width: 0;
+  padding: 0 2px;
+}
+/* the saving throw tabs hang below the scores: dnd5e keeps 22px free for them */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .bottom {
+  grid-area: bottom;
+  min-width: 0;
+  margin-top: 22px;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .stats > .bottom:empty {
+  display: none;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-header .legendary {
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------- */
+/*  NPC: body                         */
+/* ---------------------------------- */
+
+/* dnd5e: the 180px sidebar beside the tab, the content laid over the body (position absolute). Here one column:
+ * header, sidebar (on the features tab), tab. The body scrolls as a whole. */
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-body {
+  flex: 1 1 0;
+  overflow: hidden auto;
+  border-radius: 0;
+  min-height: 0;
+  margin-inline-end: 0;
+  padding-inline-end: 0;
+  scrollbar-gutter: auto;
+  overscroll-behavior: contain;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-body .main-content {
+  position: static;
+  flex-direction: column;
+  width: auto;
+  min-height: 0;
+  padding: 0 8px 8px;
+  gap: 12px;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-body .main-content .sidebar {
+  flex: none;
+  margin: 0;
+  padding-top: 4px;
+  transition: none;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile:not(.tab-features) .sheet-body .main-content .sidebar,
+.dnd5e2.sheet.actor.npc.beavers-mobile .sidebar-collapser {
+  display: none;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-body .main-content .tab-body {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+.dnd5e2.sheet.actor.npc.beavers-mobile .sheet-body .main-content .tab-body .tab {
+  padding: 4px 0;
+  flex-direction: column;
 }

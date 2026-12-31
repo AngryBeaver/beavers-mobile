@@ -1,9 +1,10 @@
 {
   "BEAVERS_MOBILE": {
     "sheet": "Mobile Character Sheet",
+    "npcSheet": "Mobile NPC Sheet",
     "device": {
-      "name": "Character sheet on this device",
-      "hint": "Whether this device opens characters in the mobile sheet: one column, as wide as a phone, full screen on phones. Stored per device.",
+      "name": "Mobile sheets on this device",
+      "hint": "Whether this device opens characters and NPCs in the mobile sheets: one column, as wide as a phone, full screen on phones. Stored per device.",
       "auto": "Mobile sheet on phones (screens up to 600px wide)",
       "always": "Always the mobile sheet",
       "never": "Never the mobile sheet"
