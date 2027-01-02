@@ -1,3 +1,6 @@
+# 3.1.1
+- Fix: the mobile NPC sheet showed nothing but its tabs where the window is as high as its content, as in
+  Beaver's Mobile Pawn.
 # 3.1.0
 - The dnd5e **NPC sheet in a mobile edition**: one column as wide as a phone, full screen on phones, tabs along the
   bottom. The header scrolls with the rest: the portrait beside name, CR, armor class and hit points, the six ability

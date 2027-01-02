@@ -78,7 +78,11 @@
   margin-top: 0;
 }
 /* The rest buttons, left of the level badge */
-.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited) .sheet-header > .right > div:last-child .sheet-header-buttons {
+.dnd5e2.sheet.actor.character.beavers-mobile:not(.limited)
+  .sheet-header
+  > .right
+  > div:last-child
+  .sheet-header-buttons {
   top: 14px;
   left: 0;
 }
@@ -440,9 +444,11 @@
 /* ---------------------------------- */
 
 /* dnd5e: the 180px sidebar beside the tab, the content laid over the body (position absolute). Here one column:
- * header, sidebar (on the features tab), tab. The body scrolls as a whole. */
+ * header, sidebar (on the features tab), tab. The body scrolls as a whole. Its basis is its content, not 0: where
+ * the window has no height of its own (Beaver's Mobile Pawn shows the sheet in a page that scrolls) a body of basis
+ * 0 stays 0 high and the sheet shows nothing but the tabs. In a window of fixed height it shrinks and scrolls. */
 .dnd5e2.sheet.actor.npc.beavers-mobile .sheet-body {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   overflow: hidden auto;
   border-radius: 0;
   min-height: 0;
